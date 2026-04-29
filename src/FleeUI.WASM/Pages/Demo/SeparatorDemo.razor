@@ -1,0 +1,20 @@
+@page "/demo/separator"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Separator</h1>
+        <p class="text-sm text-muted-foreground">Visual divider between sections.</p>
+    </header>
+
+    <div>Section A</div>
+    <FleeSeparator />
+    <div>Section B</div>
+
+    <div class="flex items-center gap-3">
+        <span>One</span>
+        <FleeSeparator Orientation="Orientation.Vertical" ClassName="h-5" />
+        <span>Two</span>
+        <FleeSeparator Orientation="Orientation.Vertical" ClassName="h-5" />
+        <span>Three</span>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+@page "/demo/combobox"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Combobox</h1>
+        <p class="text-sm text-muted-foreground">Searchable dropdown selector.</p>
+    </header>
+
+    <div class="max-w-xs">
+        <FleeCombobox TItem="string" Items="_fruits" SelectedItem="_fruit" SelectedItemChanged="v => _fruit = v" />
+    </div>
+    <p class="text-sm text-muted-foreground">Selected: @_fruit</p>
+</div>
+
+@code {
+    private string? _fruit = "Apple";
+    private readonly List<string> _fruits = new() { "Apple", "Banana", "Cherry", "Durian", "Elderberry" };
+}

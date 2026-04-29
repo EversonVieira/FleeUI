@@ -1,0 +1,16 @@
+@page "/demo/breadcrumb"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Breadcrumb</h1>
+        <p class="text-sm text-muted-foreground">Hierarchical navigation trail.</p>
+    </header>
+
+    <FleeBreadcrumb>
+        <FleeBreadcrumbItem Href="/">Home</FleeBreadcrumbItem>
+        <FleeBreadcrumbSeparator />
+        <FleeBreadcrumbItem Href="/demo">Components</FleeBreadcrumbItem>
+        <FleeBreadcrumbSeparator />
+        <FleeBreadcrumbItem Current="true">Breadcrumb</FleeBreadcrumbItem>
+    </FleeBreadcrumb>
+</div>

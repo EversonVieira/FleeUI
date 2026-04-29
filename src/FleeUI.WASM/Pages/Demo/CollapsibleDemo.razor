@@ -1,0 +1,15 @@
+@page "/demo/collapsible"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Collapsible</h1>
+        <p class="text-sm text-muted-foreground">Show or hide a section of content.</p>
+    </header>
+
+    <FleeCollapsible @bind-Open="_open">
+        <Trigger>Toggle details</Trigger>
+        <ChildContent>Hidden content revealed when expanded.</ChildContent>
+    </FleeCollapsible>
+</div>
+
+@code { private bool _open; }

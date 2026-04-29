@@ -1,0 +1,11 @@
+@inherits FleeComponentBase
+
+<div role="group" id="@Id"
+     class="@($"flex items-center justify-center gap-1 {ClassName}")"
+     style="@Style">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

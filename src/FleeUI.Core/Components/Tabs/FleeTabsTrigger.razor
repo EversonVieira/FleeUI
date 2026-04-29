@@ -1,0 +1,20 @@
+@inherits FleeComponentBase
+
+<button type="button"
+        role="tab"
+        id="@Id"
+        disabled="@Disabled"
+        aria-selected="@(Tabs?.IsActive(Value) ?? false)"
+        data-state="@(Tabs?.IsActive(Value) == true ? "active" : "inactive")"
+        @onclick="@(async () => { if (Tabs is not null) await Tabs.SetValue(Value); })"
+        class="@($"inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow {ClassName}")"
+        style="@Style">
+    @ChildContent
+</button>
+
+@code {
+    [CascadingParameter] public FleeTabs? Tabs { get; set; }
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

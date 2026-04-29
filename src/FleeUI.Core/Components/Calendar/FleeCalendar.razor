@@ -1,0 +1,60 @@
+@* Simple month calendar. *@
+@inherits FleeComponentBase
+
+<div id="@Id" class="@($"p-3 {ClassName}")" style="@Style">
+    <div class="mb-2 flex items-center justify-between">
+        <button type="button" @onclick="PrevMonth"
+                class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-input bg-transparent hover:bg-accent">
+            &lt;
+        </button>
+        <div class="text-sm font-medium">@_view.ToString("MMMM yyyy")</div>
+        <button type="button" @onclick="NextMonth"
+                class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-input bg-transparent hover:bg-accent">
+            &gt;
+        </button>
+    </div>
+    <div class="grid grid-cols-7 text-center text-xs text-muted-foreground">
+        @foreach (var d in new[] { "Su","Mo","Tu","We","Th","Fr","Sa" })
+        {
+            <div class="py-1">@d</div>
+        }
+    </div>
+    <div class="grid grid-cols-7 gap-1">
+        @foreach (var day in GetDays())
+        {
+            var d = day;
+            <button type="button" @onclick="@(() => Select(d))"
+                    class="@($"inline-flex h-8 w-8 items-center justify-center rounded-md text-sm hover:bg-accent {(d.Month != _view.Month ? "text-muted-foreground" : string.Empty)} {(SelectedDate?.Date == d.Date ? "bg-primary text-primary-foreground hover:bg-primary" : string.Empty)}")">
+                @d.Day
+            </button>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public DateTime? SelectedDate { get; set; }
+    [Parameter] public EventCallback<DateTime?> SelectedDateChanged { get; set; }
+
+    private DateTime _view = DateTime.Today;
+
+    protected override void OnParametersSet()
+    {
+        if (SelectedDate is not null) _view = new DateTime(SelectedDate.Value.Year, SelectedDate.Value.Month, 1);
+    }
+
+    private void PrevMonth() => _view = _view.AddMonths(-1);
+    private void NextMonth() => _view = _view.AddMonths(1);
+
+    private async Task Select(DateTime d)
+    {
+        SelectedDate = d;
+        await SelectedDateChanged.InvokeAsync(d);
+    }
+
+    private IEnumerable<DateTime> GetDays()
+    {
+        var first = new DateTime(_view.Year, _view.Month, 1);
+        var start = first.AddDays(-(int)first.DayOfWeek);
+        for (int i = 0; i < 42; i++) yield return start.AddDays(i);
+    }
+}

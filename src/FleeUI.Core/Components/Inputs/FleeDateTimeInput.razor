@@ -1,0 +1,26 @@
+@inherits FleeInputBase<DateTime?>
+
+<div class="flex flex-col gap-1.5 @ClassName" style="@Style">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label for="@Id"
+               class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+            @Label
+        </label>
+    }
+    <input id="@Id"
+           name="@Name"
+           type="datetime-local"
+           value="@FormatValue"
+           disabled="@Disabled"
+           readonly="@ReadOnly"
+           class="@InputBaseClass"
+           @onchange="OnValueChanged" />
+</div>
+
+@code {
+    private string? FormatValue => Value?.ToString("yyyy-MM-ddTHH:mm");
+
+    protected override DateTime? ConvertValue(string? raw) =>
+        DateTime.TryParse(raw, out var result) ? result : null;
+}

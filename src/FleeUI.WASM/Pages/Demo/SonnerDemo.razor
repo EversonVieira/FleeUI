@@ -1,0 +1,13 @@
+@page "/demo/sonner"
+@inject FleeToastService Toasts
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Sonner</h1>
+        <p class="text-sm text-muted-foreground">Bottom-right stacked toaster.</p>
+    </header>
+
+    <FleeButton OnClick="@(_ => Toasts.Show("Event created", "Friday, March 8th at 5:00 PM"))">Show notification</FleeButton>
+
+    <FleeSonner />
+</div>

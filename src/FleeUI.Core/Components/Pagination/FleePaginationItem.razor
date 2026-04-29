@@ -1,0 +1,19 @@
+@inherits FleeComponentBase
+
+<li>
+    <a href="@Href"
+       aria-current="@(IsActive ? "page" : null)"
+       @onclick="OnClick"
+       @onclick:preventDefault="@(OnClick.HasDelegate)"
+       class="@($"inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-input bg-background px-3 text-sm shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground {(IsActive ? "bg-accent text-accent-foreground" : string.Empty)} {ClassName}")"
+       style="@Style" id="@Id">
+        @ChildContent
+    </a>
+</li>
+
+@code {
+    [Parameter] public string Href { get; set; } = "#";
+    [Parameter] public bool IsActive { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

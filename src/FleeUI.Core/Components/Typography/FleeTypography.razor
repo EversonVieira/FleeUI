@@ -1,0 +1,45 @@
+@* Typography helpers — wrap content in semantic, ShadCN-styled elements. *@
+@inherits FleeComponentBase
+
+@switch (Variant)
+{
+    case "h1":
+        <h1 class="@($"scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl {ClassName}")" style="@Style" id="@Id">@ChildContent</h1>
+        break;
+    case "h2":
+        <h2 class="@($"scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0 {ClassName}")" style="@Style" id="@Id">@ChildContent</h2>
+        break;
+    case "h3":
+        <h3 class="@($"scroll-m-20 text-2xl font-semibold tracking-tight {ClassName}")" style="@Style" id="@Id">@ChildContent</h3>
+        break;
+    case "h4":
+        <h4 class="@($"scroll-m-20 text-xl font-semibold tracking-tight {ClassName}")" style="@Style" id="@Id">@ChildContent</h4>
+        break;
+    case "blockquote":
+        <blockquote class="@($"mt-6 border-l-2 pl-6 italic {ClassName}")" style="@Style" id="@Id">@ChildContent</blockquote>
+        break;
+    case "lead":
+        <p class="@($"text-xl text-muted-foreground {ClassName}")" style="@Style" id="@Id">@ChildContent</p>
+        break;
+    case "large":
+        <div class="@($"text-lg font-semibold {ClassName}")" style="@Style" id="@Id">@ChildContent</div>
+        break;
+    case "small":
+        <small class="@($"text-sm font-medium leading-none {ClassName}")" style="@Style" id="@Id">@ChildContent</small>
+        break;
+    case "muted":
+        <p class="@($"text-sm text-muted-foreground {ClassName}")" style="@Style" id="@Id">@ChildContent</p>
+        break;
+    case "code":
+        <code class="@($"relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold {ClassName}")" style="@Style" id="@Id">@ChildContent</code>
+        break;
+    default:
+        <p class="@($"leading-7 [&:not(:first-child)]:mt-6 {ClassName}")" style="@Style" id="@Id">@ChildContent</p>
+        break;
+}
+
+@code {
+    /// <summary>One of: p, h1, h2, h3, h4, blockquote, lead, large, small, muted, code</summary>
+    [Parameter] public string Variant { get; set; } = "p";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

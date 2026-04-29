@@ -1,0 +1,17 @@
+@page "/demo/radio-group"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Radio Group</h1>
+        <p class="text-sm text-muted-foreground">Pick one option from a small set.</p>
+    </header>
+
+    <FleeRadioGroup @bind-Value="_plan">
+        <FleeRadioGroupItem Value="free">Free</FleeRadioGroupItem>
+        <FleeRadioGroupItem Value="pro">Pro</FleeRadioGroupItem>
+        <FleeRadioGroupItem Value="enterprise">Enterprise</FleeRadioGroupItem>
+    </FleeRadioGroup>
+    <p class="text-sm text-muted-foreground">Selected: @_plan</p>
+</div>
+
+@code { private string? _plan = "free"; }

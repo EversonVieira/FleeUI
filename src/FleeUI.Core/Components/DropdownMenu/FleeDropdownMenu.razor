@@ -1,0 +1,21 @@
+@inherits FleeComponentBase
+
+<div class="@($"relative inline-block text-left {ClassName}")" id="@Id" style="@Style">
+    <div @onclick="Toggle">@Trigger</div>
+    @if (_open)
+    {
+        <div class="absolute right-0 z-50 mt-2 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+             @onclick="Close">
+            @ChildContent
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? Trigger { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    private bool _open;
+
+    private void Toggle() => _open = !_open;
+    private void Close() => _open = false;
+}

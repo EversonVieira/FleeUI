@@ -1,0 +1,13 @@
+@page "/demo/input-otp"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Input OTP</h1>
+        <p class="text-sm text-muted-foreground">One-time-password digit input.</p>
+    </header>
+
+    <FleeInputOTP Length="6" @bind-Value="_otp" />
+    <p class="text-sm text-muted-foreground">Code: @_otp</p>
+</div>
+
+@code { private string _otp = string.Empty; }

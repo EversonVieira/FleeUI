@@ -1,0 +1,14 @@
+@page "/demo/resizable"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Resizable</h1>
+        <p class="text-sm text-muted-foreground">Visual panel layout. Drag-resize requires JS interop.</p>
+    </header>
+
+    <FleeResizablePanelGroup ClassName="h-32 rounded-md border">
+        <FleeResizablePanel DefaultSize="1" ClassName="bg-muted/40 p-3 text-sm">Panel A</FleeResizablePanel>
+        <FleeResizableHandle Direction="Orientation.Vertical" />
+        <FleeResizablePanel DefaultSize="2" ClassName="p-3 text-sm">Panel B</FleeResizablePanel>
+    </FleeResizablePanelGroup>
+</div>

@@ -1,0 +1,16 @@
+@inherits FleeComponentBase
+
+@if (Tabs?.IsActive(Value) == true)
+{
+    <div role="tabpanel" id="@Id"
+         class="@($"mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring {ClassName}")"
+         style="@Style">
+        @ChildContent
+    </div>
+}
+
+@code {
+    [CascadingParameter] public FleeTabs? Tabs { get; set; }
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

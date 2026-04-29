@@ -1,0 +1,14 @@
+@page "/demo/switch"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Switch</h1>
+        <p class="text-sm text-muted-foreground">Toggle a single boolean.</p>
+    </header>
+
+    <FleeSwitch @bind-Value="_notify">Enable notifications</FleeSwitch>
+    <FleeSwitch Disabled="true">Disabled</FleeSwitch>
+    <p class="text-sm text-muted-foreground">Notifications: @_notify</p>
+</div>
+
+@code { private bool _notify = true; }

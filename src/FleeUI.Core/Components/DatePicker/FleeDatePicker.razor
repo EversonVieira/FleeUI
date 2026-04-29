@@ -1,0 +1,33 @@
+@inherits FleeComponentBase
+
+<div class="@($"relative inline-block {ClassName}")" id="@Id" style="@Style">
+    <button type="button" @onclick="@(() => _open = !_open)"
+            class="flex h-9 w-[240px] items-center justify-between rounded-md border border-input bg-transparent px-3 py-1 text-left text-sm shadow-sm">
+        <span>@(SelectedDate?.ToString("yyyy-MM-dd") ?? Placeholder)</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-50">
+            <rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" />
+        </svg>
+    </button>
+    @if (_open)
+    {
+        <div class="absolute z-50 mt-1 rounded-md border bg-popover text-popover-foreground shadow-md">
+            <FleeCalendar SelectedDate="SelectedDate"
+                          SelectedDateChanged="HandleSelected" />
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public DateTime? SelectedDate { get; set; }
+    [Parameter] public EventCallback<DateTime?> SelectedDateChanged { get; set; }
+    [Parameter] public string Placeholder { get; set; } = "Pick a date";
+
+    private bool _open;
+
+    private async Task HandleSelected(DateTime? d)
+    {
+        SelectedDate = d; _open = false;
+        await SelectedDateChanged.InvokeAsync(d);
+    }
+}

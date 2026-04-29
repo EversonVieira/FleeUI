@@ -1,0 +1,32 @@
+@inherits FleeComponentBase
+
+<div id="@Id" class="w-full @ClassName" style="@Style">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter] public AccordionType Type { get; set; } = AccordionType.Single;
+
+    private readonly HashSet<string> _openItems = [];
+
+    public bool IsOpen(string itemId) => _openItems.Contains(itemId);
+
+    public void Toggle(string itemId)
+    {
+        if (_openItems.Contains(itemId))
+        {
+            _openItems.Remove(itemId);
+        }
+        else
+        {
+            if (Type == AccordionType.Single)
+                _openItems.Clear();
+            _openItems.Add(itemId);
+        }
+        StateHasChanged();
+    }
+}

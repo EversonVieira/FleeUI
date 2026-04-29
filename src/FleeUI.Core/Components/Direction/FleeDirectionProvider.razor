@@ -1,0 +1,13 @@
+@* RTL/LTR direction provider via a simple cascading value. *@
+@inherits FleeComponentBase
+
+<CascadingValue Value="Dir" Name="Direction" IsFixed="false">
+    <div dir="@Dir" id="@Id" class="@ClassName" style="@Style">
+        @ChildContent
+    </div>
+</CascadingValue>
+
+@code {
+    [Parameter] public string Dir { get; set; } = "ltr";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

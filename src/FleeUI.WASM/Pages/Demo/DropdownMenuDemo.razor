@@ -1,0 +1,17 @@
+@page "/demo/dropdown-menu"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Dropdown Menu</h1>
+        <p class="text-sm text-muted-foreground">Trigger-anchored menu.</p>
+    </header>
+
+    <FleeDropdownMenu>
+        <Trigger><FleeButton Variant="ButtonVariant.Outline">Menu</FleeButton></Trigger>
+        <ChildContent>
+            <FleeDropdownMenuItem>Profile</FleeDropdownMenuItem>
+            <FleeDropdownMenuItem>Settings</FleeDropdownMenuItem>
+            <FleeDropdownMenuItem>Sign out</FleeDropdownMenuItem>
+        </ChildContent>
+    </FleeDropdownMenu>
+</div>

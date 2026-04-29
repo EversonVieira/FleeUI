@@ -1,0 +1,18 @@
+@inherits FleeComponentBase
+
+<div role="progressbar"
+     aria-valuemin="0"
+     aria-valuemax="@Max"
+     aria-valuenow="@Value"
+     class="@($"relative h-2 w-full overflow-hidden rounded-full bg-primary/20 {ClassName}")"
+     style="@Style" id="@Id">
+    <div class="h-full w-full flex-1 bg-primary transition-all"
+         style="@($"transform: translateX(-{100 - Percentage}%)")"></div>
+</div>
+
+@code {
+    [Parameter] public double Value { get; set; }
+    [Parameter] public double Max { get; set; } = 100;
+
+    private double Percentage => Max > 0 ? Math.Clamp(Value / Max * 100, 0, 100) : 0;
+}

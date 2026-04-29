@@ -1,0 +1,12 @@
+@inherits FleeComponentBase
+
+<div role="separator"
+     aria-orientation="@(Orientation == Orientation.Vertical ? "vertical" : "horizontal")"
+     class="@($"shrink-0 bg-border {OrientClass} {ClassName}")"
+     style="@Style" id="@Id"></div>
+
+@code {
+    [Parameter] public Orientation Orientation { get; set; } = Orientation.Horizontal;
+
+    private string OrientClass => Orientation == Orientation.Vertical ? "h-full w-px" : "h-px w-full";
+}

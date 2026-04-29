@@ -1,0 +1,9 @@
+@* Lightweight ShadCN-like table primitive proxies. Use raw <thead>/<tbody>/<tr>/<td>
+   inside FleeTable for full control. These wrappers add the canonical class strings. *@
+@inherits FleeComponentBase
+
+<thead class="@($"[&_tr]:border-b {ClassName}")" id="@Id" style="@Style">
+    @ChildContent
+</thead>
+
+@code { [Parameter] public RenderFragment? ChildContent { get; set; } }

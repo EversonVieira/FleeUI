@@ -1,0 +1,12 @@
+@inherits FleeComponentBase
+
+<div class="@($"relative w-full overflow-auto {ClassName}")"
+     id="@Id" style="@Style">
+    <table class="w-full caption-bottom text-sm">
+        @ChildContent
+    </table>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

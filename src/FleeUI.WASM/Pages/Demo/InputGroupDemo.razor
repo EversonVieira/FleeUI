@@ -1,0 +1,20 @@
+@page "/demo/input-group"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Input Group</h1>
+        <p class="text-sm text-muted-foreground">Combine inputs and addons.</p>
+    </header>
+
+    <FleeInputGroup>
+        <FleeInputGroupAddon>https://</FleeInputGroupAddon>
+        <input type="text" placeholder="example.com" />
+        <FleeInputGroupAddon>.io</FleeInputGroupAddon>
+    </FleeInputGroup>
+
+    <FleeInputGroup>
+        <FleeInputGroupAddon>$</FleeInputGroupAddon>
+        <input type="number" placeholder="0.00" />
+        <FleeInputGroupAddon>USD</FleeInputGroupAddon>
+    </FleeInputGroup>
+</div>

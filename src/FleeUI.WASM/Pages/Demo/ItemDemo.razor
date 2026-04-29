@@ -1,0 +1,22 @@
+@page "/demo/item"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Item / Item Group</h1>
+        <p class="text-sm text-muted-foreground">List rows with media, title, description, and actions.</p>
+    </header>
+
+    <FleeItemGroup>
+        <FleeItem>
+            <Media><FleeAvatar Alt="Ada Lovelace" Size="sm" /></Media>
+            <Title>Ada Lovelace</Title>
+            <Description>ada@example.com</Description>
+            <Actions><FleeButton Size="ButtonSize.Sm" Variant="ButtonVariant.Outline">View</FleeButton></Actions>
+        </FleeItem>
+        <FleeItem>
+            <Media><FleeAvatar Alt="Alan Turing" Size="sm" /></Media>
+            <Title>Alan Turing</Title>
+            <Description>alan@example.com</Description>
+        </FleeItem>
+    </FleeItemGroup>
+</div>

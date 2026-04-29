@@ -1,0 +1,19 @@
+@page "/demo/alert-dialog"
+@inject FleeToastService Toasts
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Alert Dialog</h1>
+        <p class="text-sm text-muted-foreground">Confirm a destructive or important action.</p>
+    </header>
+
+    <FleeButton Variant="ButtonVariant.Destructive" OnClick="@(_ => _open = true)">Delete account</FleeButton>
+
+    <FleeAlertDialog @bind-Open="_open"
+                     OnConfirmed="@(() => Toasts.Show("Deleted", "Your account was removed.", AlertVariant.Destructive))">
+        <Title>Are you absolutely sure?</Title>
+        <Description>This action cannot be undone. This will permanently delete your account.</Description>
+    </FleeAlertDialog>
+</div>
+
+@code { private bool _open; }

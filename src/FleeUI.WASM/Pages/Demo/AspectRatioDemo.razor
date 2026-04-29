@@ -1,0 +1,20 @@
+@page "/demo/aspect-ratio"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Aspect Ratio</h1>
+        <p class="text-sm text-muted-foreground">Constrain content to a specific aspect ratio.</p>
+    </header>
+
+    <div class="max-w-md">
+        <FleeAspectRatio Ratio="16/9" ClassName="rounded-md bg-muted">
+            <div class="flex h-full items-center justify-center text-sm text-muted-foreground">16:9</div>
+        </FleeAspectRatio>
+    </div>
+
+    <div class="max-w-xs">
+        <FleeAspectRatio Ratio="1/1" ClassName="rounded-md bg-muted">
+            <div class="flex h-full items-center justify-center text-sm text-muted-foreground">1:1</div>
+        </FleeAspectRatio>
+    </div>
+</div>

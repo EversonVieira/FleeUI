@@ -1,0 +1,19 @@
+@page "/demo/tabs"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Tabs</h1>
+        <p class="text-sm text-muted-foreground">Switch between sibling sections.</p>
+    </header>
+
+    <FleeTabs @bind-Value="_tab">
+        <FleeTabsList>
+            <FleeTabsTrigger Value="account">Account</FleeTabsTrigger>
+            <FleeTabsTrigger Value="password">Password</FleeTabsTrigger>
+        </FleeTabsList>
+        <FleeTabsContent Value="account">Make changes to your account here.</FleeTabsContent>
+        <FleeTabsContent Value="password">Change your password here.</FleeTabsContent>
+    </FleeTabs>
+</div>
+
+@code { private string? _tab = "account"; }

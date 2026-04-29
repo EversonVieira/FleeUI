@@ -1,0 +1,20 @@
+@inherits FleeComponentBase
+
+<div id="@Id" class="@ClassName" style="@Style">
+    <button type="button" @onclick="@(async () => { Open = !Open; await OpenChanged.InvokeAsync(Open); })"
+            class="flex w-full items-center justify-between rounded-md border bg-transparent px-3 py-2 text-sm font-medium hover:bg-accent">
+        @Trigger
+        <span class="@($"transition-transform {(Open ? "rotate-180" : string.Empty)}")">▾</span>
+    </button>
+    @if (Open)
+    {
+        <div class="px-3 py-2 text-sm">@ChildContent</div>
+    }
+</div>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    [Parameter] public RenderFragment? Trigger { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

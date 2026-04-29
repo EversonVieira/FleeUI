@@ -1,0 +1,62 @@
+@page "/demo/inputs"
+
+<div class="max-w-2xl mx-auto py-10 px-4 space-y-10">
+
+    <div>
+        <h1 class="text-2xl font-bold tracking-tight mb-1">Inputs</h1>
+        <p class="text-sm text-muted-foreground">Text, Number, Date and Date &amp; Time input components.</p>
+    </div>
+
+    <!-- Text Input -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Text Input</h2>
+        <FleeTextInput Label="Username"
+                       Placeholder="Enter your username..."
+                       @bind-Value="_textValue" />
+        <p class="text-sm text-muted-foreground">Value: <span class="font-mono">@(_textValue ?? "(empty)")</span></p>
+
+        <FleeTextInput Label="Disabled"
+                       Placeholder="Cannot edit this"
+                       Disabled="true"
+                       Value="Locked value" />
+
+        <FleeTextInput Label="Read-only"
+                       ReadOnly="true"
+                       Value="Read-only value" />
+    </section>
+
+    <!-- Number Input -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Number Input</h2>
+        <FleeNumberInput Label="Amount"
+                         Placeholder="0.00"
+                         Step="0.01"
+                         Min="0"
+                         @bind-Value="_numberValue" />
+        <p class="text-sm text-muted-foreground">Value: <span class="font-mono">@(_numberValue?.ToString() ?? "(empty)")</span></p>
+    </section>
+
+    <!-- Date Input -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Date Input</h2>
+        <FleeDateInput Label="Birth Date"
+                       @bind-Value="_dateValue" />
+        <p class="text-sm text-muted-foreground">Value: <span class="font-mono">@(_dateValue?.ToString("yyyy-MM-dd") ?? "(empty)")</span></p>
+    </section>
+
+    <!-- Date & Time Input -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Date &amp; Time Input</h2>
+        <FleeDateTimeInput Label="Appointment"
+                           @bind-Value="_dateTimeValue" />
+        <p class="text-sm text-muted-foreground">Value: <span class="font-mono">@(_dateTimeValue?.ToString("yyyy-MM-dd HH:mm") ?? "(empty)")</span></p>
+    </section>
+
+</div>
+
+@code {
+    private string? _textValue;
+    private decimal? _numberValue;
+    private DateOnly? _dateValue;
+    private DateTime? _dateTimeValue;
+}

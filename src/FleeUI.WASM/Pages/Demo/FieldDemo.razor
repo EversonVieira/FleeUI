@@ -1,0 +1,18 @@
+@page "/demo/field"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Field</h1>
+        <p class="text-sm text-muted-foreground">Label + control + description/error wrapper.</p>
+    </header>
+
+    <FleeField Label="Email" Description="We'll never share your email.">
+        <FleeTextInput @bind-Value="_email" Placeholder="you@example.com" />
+    </FleeField>
+
+    <FleeField Label="Password" Error="Password is required.">
+        <FleeTextInput Placeholder="••••••••" />
+    </FleeField>
+</div>
+
+@code { private string? _email; }

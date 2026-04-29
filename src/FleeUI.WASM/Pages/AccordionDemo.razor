@@ -1,0 +1,58 @@
+@page "/demo/accordion"
+
+<div class="max-w-2xl mx-auto py-10 px-4 space-y-10">
+
+    <div>
+        <h1 class="text-2xl font-bold tracking-tight mb-1">Accordion</h1>
+        <p class="text-sm text-muted-foreground">A collapsible content component. Supports single and multiple open modes.</p>
+    </div>
+
+    <!-- Single mode -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Single (default)</h2>
+        <p class="text-sm text-muted-foreground">Only one item can be open at a time.</p>
+        <FleeAccordion Type="AccordionType.Single">
+            <FleeAccordionItem>
+                <TriggerContent>Is it accessible?</TriggerContent>
+                <ChildContent>
+                    Yes. The accordion uses <code>aria-expanded</code> and <code>aria-controls</code>
+                    to ensure screen-reader compatibility.
+                </ChildContent>
+            </FleeAccordionItem>
+            <FleeAccordionItem>
+                <TriggerContent>Is it styled with Tailwind?</TriggerContent>
+                <ChildContent>
+                    Yes. All styles are pure TailwindCSS v4 utility classes — no extra CSS files.
+                </ChildContent>
+            </FleeAccordionItem>
+            <FleeAccordionItem>
+                <TriggerContent>Can I animate it?</TriggerContent>
+                <ChildContent>
+                    Yes. The expand/collapse uses a CSS <code>grid-rows</code> transition —
+                    smooth and performant with no JavaScript.
+                </ChildContent>
+            </FleeAccordionItem>
+        </FleeAccordion>
+    </section>
+
+    <!-- Multiple mode -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Multiple</h2>
+        <p class="text-sm text-muted-foreground">Multiple items can be open simultaneously.</p>
+        <FleeAccordion Type="AccordionType.Multiple">
+            <FleeAccordionItem>
+                <TriggerContent>First item</TriggerContent>
+                <ChildContent>
+                    This item stays open when you open another.
+                </ChildContent>
+            </FleeAccordionItem>
+            <FleeAccordionItem>
+                <TriggerContent>Second item</TriggerContent>
+                <ChildContent>
+                    Open both at once — multiple mode allows it.
+                </ChildContent>
+            </FleeAccordionItem>
+        </FleeAccordion>
+    </section>
+
+</div>

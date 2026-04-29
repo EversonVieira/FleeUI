@@ -1,0 +1,74 @@
+@inherits FleeComponentBase
+
+<div id="@Id"
+     class="rounded-xl border bg-card text-card-foreground shadow @ClassName"
+     style="@Style">
+
+    @if (Header is not null)
+    {
+        <div class="flex flex-col space-y-1.5 p-6">
+            @if (Title is not null)
+            {
+                <div class="font-semibold leading-none tracking-tight">
+                    @Title
+                </div>
+            }
+            @if (Description is not null)
+            {
+                <div class="text-sm text-muted-foreground">
+                    @Description
+                </div>
+            }
+            @Header
+        </div>
+    }
+    else if (Title is not null || Description is not null)
+    {
+        <div class="flex flex-col space-y-1.5 p-6">
+            @if (Title is not null)
+            {
+                <div class="font-semibold leading-none tracking-tight">
+                    @Title
+                </div>
+            }
+            @if (Description is not null)
+            {
+                <div class="text-sm text-muted-foreground">
+                    @Description
+                </div>
+            }
+        </div>
+    }
+
+    @if (Content is not null)
+    {
+        <div class="p-6 pt-0">
+            @Content
+        </div>
+    }
+
+    @if (Footer is not null)
+    {
+        <div class="flex items-center p-6 pt-0">
+            @Footer
+        </div>
+    }
+
+</div>
+
+@code {
+    /// <summary>Replaces the entire header section with custom content.</summary>
+    [Parameter] public RenderFragment? Header { get; set; }
+
+    /// <summary>Card title rendered inside the header area.</summary>
+    [Parameter] public RenderFragment? Title { get; set; }
+
+    /// <summary>Muted description text rendered below the title.</summary>
+    [Parameter] public RenderFragment? Description { get; set; }
+
+    /// <summary>Main body content of the card.</summary>
+    [Parameter] public RenderFragment? Content { get; set; }
+
+    /// <summary>Footer content, typically actions or meta info.</summary>
+    [Parameter] public RenderFragment? Footer { get; set; }
+}

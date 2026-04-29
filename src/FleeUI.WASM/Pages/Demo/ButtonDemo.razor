@@ -1,0 +1,30 @@
+@page "/demo/button"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Button</h1>
+        <p class="text-sm text-muted-foreground">Variants and sizes for interactive actions.</p>
+    </header>
+
+    <section class="space-y-2">
+        <h2 class="text-lg font-semibold">Variants</h2>
+        <div class="flex flex-wrap gap-2">
+            <FleeButton>Default</FleeButton>
+            <FleeButton Variant="ButtonVariant.Secondary">Secondary</FleeButton>
+            <FleeButton Variant="ButtonVariant.Destructive">Destructive</FleeButton>
+            <FleeButton Variant="ButtonVariant.Outline">Outline</FleeButton>
+            <FleeButton Variant="ButtonVariant.Ghost">Ghost</FleeButton>
+            <FleeButton Variant="ButtonVariant.Link">Link</FleeButton>
+            <FleeButton Disabled="true">Disabled</FleeButton>
+        </div>
+    </section>
+
+    <section class="space-y-2">
+        <h2 class="text-lg font-semibold">Sizes</h2>
+        <div class="flex flex-wrap items-center gap-2">
+            <FleeButton Size="ButtonSize.Sm">Small</FleeButton>
+            <FleeButton Size="ButtonSize.Default">Default</FleeButton>
+            <FleeButton Size="ButtonSize.Lg">Large</FleeButton>
+        </div>
+    </section>
+</div>

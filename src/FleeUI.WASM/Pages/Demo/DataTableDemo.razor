@@ -1,0 +1,36 @@
+@page "/demo/data-table"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Data Table</h1>
+        <p class="text-sm text-muted-foreground">Generic paginated table.</p>
+    </header>
+
+    <FleeDataTable TItem="Person" Items="_people" PageSize="3" Columns="_columns" />
+</div>
+
+@code {
+    public sealed record Person(string Name, string Email, string Role);
+
+    private readonly List<Person> _people = new()
+    {
+        new("Ada Lovelace", "ada@example.com", "Admin"),
+        new("Alan Turing", "alan@example.com", "Editor"),
+        new("Grace Hopper", "grace@example.com", "Viewer"),
+        new("Linus Torvalds", "linus@example.com", "Editor"),
+        new("Margaret Hamilton", "margaret@example.com", "Admin"),
+        new("Tim Berners-Lee", "tim@example.com", "Viewer"),
+    };
+
+    private List<FleeDataTable<Person>.Column> _columns = new();
+
+    protected override void OnInitialized()
+    {
+        _columns = new()
+        {
+            new() { Header = b => b.AddContent(0, "Name"), Cell = p => b => b.AddContent(0, p.Name) },
+            new() { Header = b => b.AddContent(0, "Email"), Cell = p => b => b.AddContent(0, p.Email) },
+            new() { Header = b => b.AddContent(0, "Role"), Cell = p => b => b.AddContent(0, p.Role) }
+        };
+    }
+}

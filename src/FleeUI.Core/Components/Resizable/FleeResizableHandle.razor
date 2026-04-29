@@ -1,0 +1,9 @@
+@inherits FleeComponentBase
+@* Visual handle only. Drag-resize behavior requires JS interop and is not implemented in this lightweight version. *@
+<div role="separator"
+     class="@($"flex items-center justify-center bg-border data-[orientation=vertical]:w-px data-[orientation=horizontal]:h-px {(Direction == Orientation.Vertical ? "w-px cursor-col-resize" : "h-px cursor-row-resize")} {ClassName}")"
+     id="@Id" style="@Style"></div>
+
+@code {
+    [Parameter] public Orientation Direction { get; set; } = Orientation.Horizontal;
+}

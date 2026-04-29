@@ -1,0 +1,48 @@
+@inherits FleeComponentBase
+
+<span class="@($"relative flex shrink-0 overflow-hidden rounded-full {SizeClass} {ClassName}")"
+      style="@Style" id="@Id">
+    @if (!string.IsNullOrEmpty(Src) && !_imgFailed)
+    {
+        <img src="@Src" alt="@Alt" class="aspect-square h-full w-full object-cover"
+             @onerror="() => { _imgFailed = true; StateHasChanged(); }" />
+    }
+    else
+    {
+        <span class="flex h-full w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground">
+            @if (Fallback is not null)
+            {
+                @Fallback
+            }
+            else
+            {
+                @GetInitials()
+            }
+        </span>
+    }
+</span>
+
+@code {
+    [Parameter] public string? Src { get; set; }
+    [Parameter] public string? Alt { get; set; }
+    [Parameter] public string Size { get; set; } = "md";
+    [Parameter] public RenderFragment? Fallback { get; set; }
+
+    private bool _imgFailed;
+
+    private string SizeClass => Size switch
+    {
+        "sm" => "h-8 w-8",
+        "lg" => "h-14 w-14",
+        "xl" => "h-20 w-20",
+        _ => "h-10 w-10"
+    };
+
+    private string GetInitials()
+    {
+        if (string.IsNullOrWhiteSpace(Alt)) return "?";
+        var parts = Alt.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 1) return parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant();
+        return $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant();
+    }
+}

@@ -1,0 +1,21 @@
+@page "/demo/context-menu"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Context Menu</h1>
+        <p class="text-sm text-muted-foreground">Right-click menu trigger.</p>
+    </header>
+
+    <FleeContextMenu>
+        <Trigger>
+            <div class="flex h-32 items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground">
+                Right-click here
+            </div>
+        </Trigger>
+        <ChildContent>
+            <FleeDropdownMenuItem>Back</FleeDropdownMenuItem>
+            <FleeDropdownMenuItem>Reload</FleeDropdownMenuItem>
+            <FleeDropdownMenuItem>Inspect</FleeDropdownMenuItem>
+        </ChildContent>
+    </FleeContextMenu>
+</div>

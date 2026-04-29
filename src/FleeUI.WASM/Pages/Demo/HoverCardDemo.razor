@@ -1,0 +1,16 @@
+@page "/demo/hover-card"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Hover Card</h1>
+        <p class="text-sm text-muted-foreground">Preview content on hover.</p>
+    </header>
+
+    <FleeHoverCard>
+        <Trigger><FleeButton Variant="ButtonVariant.Link">@@flee</FleeButton></Trigger>
+        <Content>
+            <div class="text-sm font-medium">FleeUI</div>
+            <div class="text-xs text-muted-foreground">A ShadCN-style Blazor library.</div>
+        </Content>
+    </FleeHoverCard>
+</div>

@@ -1,0 +1,21 @@
+@inherits FleeComponentBase
+
+<CascadingValue Value="this" IsFixed="false">
+    <div id="@Id" class="@ClassName" style="@Style">
+        @ChildContent
+    </div>
+</CascadingValue>
+
+@code {
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    internal async Task SetValue(string? v)
+    {
+        Value = v;
+        await ValueChanged.InvokeAsync(v);
+    }
+
+    internal bool IsActive(string v) => Value == v;
+}

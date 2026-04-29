@@ -1,0 +1,35 @@
+@page "/demo/table"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Table</h1>
+        <p class="text-sm text-muted-foreground">Static structured data table.</p>
+    </header>
+
+    <FleeTable>
+        <FleeTableHeader>
+            <FleeTableRow>
+                <FleeTableHead>Invoice</FleeTableHead>
+                <FleeTableHead>Status</FleeTableHead>
+                <FleeTableHead>Amount</FleeTableHead>
+            </FleeTableRow>
+        </FleeTableHeader>
+        <FleeTableBody>
+            <FleeTableRow>
+                <FleeTableCell>INV-001</FleeTableCell>
+                <FleeTableCell><FleeBadge>Paid</FleeBadge></FleeTableCell>
+                <FleeTableCell>$250.00</FleeTableCell>
+            </FleeTableRow>
+            <FleeTableRow>
+                <FleeTableCell>INV-002</FleeTableCell>
+                <FleeTableCell><FleeBadge Variant="BadgeVariant.Secondary">Pending</FleeBadge></FleeTableCell>
+                <FleeTableCell>$100.00</FleeTableCell>
+            </FleeTableRow>
+            <FleeTableRow>
+                <FleeTableCell>INV-003</FleeTableCell>
+                <FleeTableCell><FleeBadge Variant="BadgeVariant.Destructive">Overdue</FleeBadge></FleeTableCell>
+                <FleeTableCell>$75.00</FleeTableCell>
+            </FleeTableRow>
+        </FleeTableBody>
+    </FleeTable>
+</div>

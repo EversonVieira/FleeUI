@@ -1,0 +1,28 @@
+@inherits FleeComponentBase
+
+<label class="@($"inline-flex items-center gap-2 {ClassName}")" style="@Style">
+    <input type="checkbox"
+           id="@Id"
+           name="@Name"
+           checked="@Value"
+           disabled="@Disabled"
+           @onchange="HandleChange"
+           class="peer h-4 w-4 shrink-0 rounded-sm border border-primary shadow accent-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" />
+    @if (ChildContent is not null)
+    {
+        <span class="text-sm font-medium leading-none">@ChildContent</span>
+    }
+</label>
+
+@code {
+    [Parameter] public bool Value { get; set; }
+    [Parameter] public EventCallback<bool> ValueChanged { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private async Task HandleChange(ChangeEventArgs e)
+    {
+        Value = (bool)(e.Value ?? false);
+        await ValueChanged.InvokeAsync(Value);
+    }
+}

@@ -1,0 +1,13 @@
+@inherits FleeComponentBase
+
+<label for="@For"
+       id="@Id"
+       class="@($"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 {ClassName}")"
+       style="@Style">
+    @ChildContent
+</label>
+
+@code {
+    [Parameter] public string? For { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

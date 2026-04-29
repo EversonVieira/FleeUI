@@ -1,0 +1,20 @@
+@page "/demo/popover"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Popover</h1>
+        <p class="text-sm text-muted-foreground">Click-anchored floating panel.</p>
+    </header>
+
+    <FleePopover @bind-Open="_open">
+        <Trigger><FleeButton Variant="ButtonVariant.Outline">Open Popover</FleeButton></Trigger>
+        <Content>
+            <div class="space-y-1">
+                <h4 class="text-sm font-medium">Dimensions</h4>
+                <p class="text-sm text-muted-foreground">Set the dimensions for the layer.</p>
+            </div>
+        </Content>
+    </FleePopover>
+</div>
+
+@code { private bool _open; }

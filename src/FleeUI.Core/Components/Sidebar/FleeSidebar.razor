@@ -1,0 +1,9 @@
+@inherits FleeComponentBase
+
+<aside id="@Id"
+       class="@($"flex h-full w-64 flex-col border-r bg-sidebar text-sidebar-foreground {ClassName}")"
+       style="@Style">
+    @ChildContent
+</aside>
+
+@code { [Parameter] public RenderFragment? ChildContent { get; set; } }

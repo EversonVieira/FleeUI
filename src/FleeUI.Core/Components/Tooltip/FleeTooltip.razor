@@ -1,0 +1,15 @@
+@* CSS-only tooltip via group hover. *@
+@inherits FleeComponentBase
+
+<span class="@($"group relative inline-flex {ClassName}")" id="@Id" style="@Style">
+    @Trigger
+    <span role="tooltip"
+          class="pointer-events-none absolute -top-9 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-1 text-xs text-primary-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+        @Content
+    </span>
+</span>
+
+@code {
+    [Parameter] public RenderFragment? Trigger { get; set; }
+    [Parameter] public RenderFragment? Content { get; set; }
+}

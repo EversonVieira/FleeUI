@@ -1,0 +1,29 @@
+@* Minimal SVG bar chart. Full charting requires JS interop (e.g., Chart.js). *@
+@inherits FleeComponentBase
+
+<div id="@Id" class="@($"w-full {ClassName}")" style="@Style">
+    @if (Data.Count == 0)
+    {
+        <div class="text-sm text-muted-foreground">No data</div>
+    }
+    else
+    {
+        var max = Data.Max(d => d.Value);
+        <svg viewBox="@($"0 0 {Data.Count * 40} 120")" class="h-32 w-full">
+            @for (int i = 0; i < Data.Count; i++)
+            {
+                var d = Data[i];
+                var h = max > 0 ? d.Value / max * 100 : 0;
+                <rect x="@(i * 40 + 5)" y="@(110 - h)" width="30" height="@h" rx="4"
+                      class="fill-primary">
+                    <title>@($"{d.Label}: {d.Value}")</title>
+                </rect>
+            }
+        </svg>
+    }
+</div>
+
+@code {
+    public sealed record ChartPoint(string Label, double Value);
+    [Parameter] public IList<ChartPoint> Data { get; set; } = new List<ChartPoint>();
+}

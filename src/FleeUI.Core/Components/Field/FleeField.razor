@@ -1,0 +1,24 @@
+@inherits FleeComponentBase
+
+<div id="@Id" class="@($"space-y-2 {ClassName}")" style="@Style">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="text-sm font-medium leading-none">@Label</label>
+    }
+    @ChildContent
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="text-sm text-muted-foreground">@Description</p>
+    }
+    @if (!string.IsNullOrEmpty(Error))
+    {
+        <p class="text-sm font-medium text-destructive">@Error</p>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public string? Error { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

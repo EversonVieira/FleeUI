@@ -1,0 +1,15 @@
+@page "/demo/avatar"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Avatar</h1>
+        <p class="text-sm text-muted-foreground">User image with initials fallback.</p>
+    </header>
+
+    <div class="flex items-center gap-4">
+        <FleeAvatar Src="https://github.com/shadcn.png" Alt="Shad CN" Size="md" />
+        <FleeAvatar Alt="John Doe" Size="lg" />
+        <FleeAvatar Alt="Anna" Size="sm" />
+        <FleeAvatar Alt="Big Avatar" Size="xl" />
+    </div>
+</div>

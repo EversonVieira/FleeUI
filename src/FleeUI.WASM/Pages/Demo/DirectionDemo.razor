@@ -1,0 +1,24 @@
+@page "/demo/direction"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Direction</h1>
+        <p class="text-sm text-muted-foreground">RTL/LTR scope provider.</p>
+    </header>
+
+    <FleeButtonGroup>
+        <FleeButton Variant="ButtonVariant.Outline" OnClick="@(_ => _dir = "ltr")">LTR</FleeButton>
+        <FleeButton Variant="ButtonVariant.Outline" OnClick="@(_ => _dir = "rtl")">RTL</FleeButton>
+    </FleeButtonGroup>
+
+    <FleeDirectionProvider Dir="@_dir" ClassName="rounded-md border p-4">
+        <p class="mb-2 text-sm">Direction: <strong>@_dir</strong></p>
+        <FleeBreadcrumb>
+            <FleeBreadcrumbItem Href="#">Home</FleeBreadcrumbItem>
+            <FleeBreadcrumbSeparator />
+            <FleeBreadcrumbItem Current="true">Page</FleeBreadcrumbItem>
+        </FleeBreadcrumb>
+    </FleeDirectionProvider>
+</div>
+
+@code { private string _dir = "ltr"; }

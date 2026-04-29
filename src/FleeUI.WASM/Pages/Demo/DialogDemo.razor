@@ -1,0 +1,27 @@
+@page "/demo/dialog"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Dialog</h1>
+        <p class="text-sm text-muted-foreground">Modal window for focused tasks.</p>
+    </header>
+
+    <FleeButton OnClick="@(_ => _open = true)">Open Dialog</FleeButton>
+
+    <FleeDialog @bind-Open="_open">
+        <FleeDialogHeader>
+            <FleeDialogTitle>Edit profile</FleeDialogTitle>
+            <FleeDialogDescription>Update your details and click save.</FleeDialogDescription>
+        </FleeDialogHeader>
+        <FleeTextInput @bind-Value="_name" Placeholder="Name" />
+        <FleeDialogFooter>
+            <FleeButton Variant="ButtonVariant.Outline" OnClick="@(_ => _open = false)">Cancel</FleeButton>
+            <FleeButton OnClick="@(_ => _open = false)">Save</FleeButton>
+        </FleeDialogFooter>
+    </FleeDialog>
+</div>
+
+@code {
+    private bool _open;
+    private string? _name;
+}

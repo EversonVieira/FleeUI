@@ -1,0 +1,19 @@
+@* Hover-triggered card. *@
+@inherits FleeComponentBase
+
+<div class="@($"relative inline-block {ClassName}")" id="@Id" style="@Style"
+     @onmouseenter="@(() => _open = true)" @onmouseleave="@(() => _open = false)">
+    @Trigger
+    @if (_open)
+    {
+        <div class="absolute z-50 mt-2 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none">
+            @Content
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? Trigger { get; set; }
+    [Parameter] public RenderFragment? Content { get; set; }
+    private bool _open;
+}

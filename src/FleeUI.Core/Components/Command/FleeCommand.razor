@@ -1,0 +1,31 @@
+@* Command palette (filterable list). *@
+@inherits FleeComponentBase
+
+<div id="@Id"
+     class="@($"flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground {ClassName}")"
+     style="@Style">
+    <div class="flex items-center border-b px-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 opacity-50">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" placeholder="@Placeholder" value="@Query" @oninput="OnInput"
+               class="flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground" />
+    </div>
+    <div class="max-h-80 overflow-y-auto overflow-x-hidden p-1">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Placeholder { get; set; } = "Type a command or search...";
+    [Parameter] public string Query { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> QueryChanged { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private async Task OnInput(ChangeEventArgs e)
+    {
+        Query = e.Value?.ToString() ?? string.Empty;
+        await QueryChanged.InvokeAsync(Query);
+    }
+}

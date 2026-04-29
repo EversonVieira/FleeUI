@@ -1,0 +1,22 @@
+@inherits FleeComponentBase
+
+<li class="@($"inline-flex items-center gap-1.5 {ClassName}")" style="@Style">
+    @if (!string.IsNullOrEmpty(Href))
+    {
+        <a href="@Href" class="transition-colors hover:text-foreground">@ChildContent</a>
+    }
+    else if (Current)
+    {
+        <span aria-current="page" class="font-normal text-foreground">@ChildContent</span>
+    }
+    else
+    {
+        <span>@ChildContent</span>
+    }
+</li>
+
+@code {
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public bool Current { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

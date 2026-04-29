@@ -1,0 +1,3 @@
+@inherits FleeComponentBase
+<th class="@($"h-10 px-2 text-left align-middle font-medium text-muted-foreground {ClassName}")" id="@Id" style="@Style">@ChildContent</th>
+@code { [Parameter] public RenderFragment? ChildContent { get; set; } }

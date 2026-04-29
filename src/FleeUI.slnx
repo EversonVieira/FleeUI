@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Project Path="FleeUI.Core/FleeUI.Core.csproj" Id="5d4ac550-80a6-448e-97e3-2d0b70438d91" />
+  <Project Path="FleeUI.WASM/FleeUI.WASM.csproj" Id="e302b354-c450-41b5-8a04-b095c80d7d50" />
+</Solution>

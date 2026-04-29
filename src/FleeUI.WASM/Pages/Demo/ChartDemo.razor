@@ -1,0 +1,20 @@
+@page "/demo/chart"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Chart</h1>
+        <p class="text-sm text-muted-foreground">Simple SVG bar chart. Use a JS library for advanced charts.</p>
+    </header>
+
+    <div class="rounded-md border p-4">
+        <FleeChart Data="_data" />
+    </div>
+</div>
+
+@code {
+    private readonly List<FleeChart.ChartPoint> _data = new()
+    {
+        new("Mon", 12), new("Tue", 19), new("Wed", 7),
+        new("Thu", 22), new("Fri", 16), new("Sat", 9), new("Sun", 14)
+    };
+}

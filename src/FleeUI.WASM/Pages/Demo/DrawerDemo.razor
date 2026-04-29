@@ -1,0 +1,20 @@
+@page "/demo/drawer"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Drawer</h1>
+        <p class="text-sm text-muted-foreground">Bottom slide-up panel.</p>
+    </header>
+
+    <FleeButton OnClick="@(_ => _open = true)">Open Drawer</FleeButton>
+
+    <FleeDrawer @bind-Open="_open">
+        <h3 class="text-lg font-semibold">Drawer</h3>
+        <p class="text-sm text-muted-foreground">Bottom drawer content.</p>
+        <div class="mt-4">
+            <FleeButton Variant="ButtonVariant.Outline" OnClick="@(_ => _open = false)">Close</FleeButton>
+        </div>
+    </FleeDrawer>
+</div>
+
+@code { private bool _open; }

@@ -1,0 +1,44 @@
+@* Custom select. *@
+@inherits FleeComponentBase
+@typeparam TItem
+
+<div class="@($"relative {ClassName}")" id="@Id" style="@Style">
+    <button type="button" @onclick="@(() => _open = !_open)" disabled="@Disabled"
+            class="flex h-9 w-full items-center justify-between rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
+        <span class="truncate">@(SelectedItem is null ? Placeholder : DisplayFunc(SelectedItem))</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-50">
+            <path d="m6 9 6 6 6-6" />
+        </svg>
+    </button>
+    @if (_open)
+    {
+        <div class="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md">
+            @foreach (var item in Items)
+            {
+                var i = item;
+                <button type="button" class="flex w-full items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
+                        @onclick="@(() => Select(i))">
+                    @DisplayFunc(i)
+                </button>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public IEnumerable<TItem> Items { get; set; } = Array.Empty<TItem>();
+    [Parameter] public TItem? SelectedItem { get; set; }
+    [Parameter] public EventCallback<TItem?> SelectedItemChanged { get; set; }
+    [Parameter] public Func<TItem, string> DisplayFunc { get; set; } = i => i?.ToString() ?? string.Empty;
+    [Parameter] public string Placeholder { get; set; } = "Select...";
+    [Parameter] public bool Disabled { get; set; }
+
+    private bool _open;
+
+    private async Task Select(TItem item)
+    {
+        SelectedItem = item; _open = false;
+        await SelectedItemChanged.InvokeAsync(item);
+    }
+}

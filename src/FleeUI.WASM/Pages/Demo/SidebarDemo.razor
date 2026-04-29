@@ -1,0 +1,18 @@
+@page "/demo/sidebar"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Sidebar</h1>
+        <p class="text-sm text-muted-foreground">Standalone sidebar shell. The app already uses <code>FleeLayout</code> for chrome.</p>
+    </header>
+
+    <div class="rounded-md border overflow-hidden h-72 flex">
+        <FleeSidebar ClassName="w-48 p-3">
+            <div class="font-semibold mb-2">Navigation</div>
+            <a href="#" class="block rounded px-2 py-1 hover:bg-accent text-sm">Dashboard</a>
+            <a href="#" class="block rounded px-2 py-1 hover:bg-accent text-sm">Users</a>
+            <a href="#" class="block rounded px-2 py-1 hover:bg-accent text-sm">Settings</a>
+        </FleeSidebar>
+        <div class="flex-1 p-4 text-sm text-muted-foreground">Page content area</div>
+    </div>
+</div>

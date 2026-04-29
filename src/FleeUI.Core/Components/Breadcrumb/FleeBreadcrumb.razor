@@ -1,0 +1,11 @@
+@inherits FleeComponentBase
+
+<nav aria-label="breadcrumb" id="@Id" class="@ClassName" style="@Style">
+    <ol class="flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5">
+        @ChildContent
+    </ol>
+</nav>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

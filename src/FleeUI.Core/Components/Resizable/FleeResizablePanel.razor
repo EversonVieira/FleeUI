@@ -1,0 +1,13 @@
+@inherits FleeComponentBase
+
+<div id="@Id"
+     class="@($"relative overflow-hidden {ClassName}")"
+     style="@($"flex: {DefaultSize ?? 1};{(MinSize is not null ? $" min-width: {MinSize}px;" : string.Empty)} {Style}")">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public double? DefaultSize { get; set; }
+    [Parameter] public int? MinSize { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,13 @@
+@page "/demo/textarea"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Textarea</h1>
+        <p class="text-sm text-muted-foreground">Multi-line text input.</p>
+    </header>
+
+    <FleeTextarea @bind-Value="_text" Placeholder="Tell us about yourself" Rows="5" />
+    <p class="text-sm text-muted-foreground">Length: @(_text?.Length ?? 0)</p>
+</div>
+
+@code { private string? _text; }

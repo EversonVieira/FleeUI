@@ -1,0 +1,13 @@
+@page "/demo/date-picker"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Date Picker</h1>
+        <p class="text-sm text-muted-foreground">Calendar in a popover.</p>
+    </header>
+
+    <FleeDatePicker @bind-SelectedDate="_date" />
+    <p class="text-sm text-muted-foreground">Selected: @(_date?.ToString("yyyy-MM-dd") ?? "—")</p>
+</div>
+
+@code { private DateTime? _date; }

@@ -1,0 +1,18 @@
+@page "/demo/alert"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Alert</h1>
+        <p class="text-sm text-muted-foreground">Display brief, important messages.</p>
+    </header>
+
+    <FleeAlert>
+        <Title>Heads up!</Title>
+        <ChildContent>You can now use FleeUI in your projects.</ChildContent>
+    </FleeAlert>
+
+    <FleeAlert Variant="AlertVariant.Destructive">
+        <Title>Something went wrong</Title>
+        <ChildContent>Please try again later.</ChildContent>
+    </FleeAlert>
+</div>

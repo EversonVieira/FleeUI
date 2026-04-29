@@ -1,0 +1,27 @@
+@* Right-click context menu. *@
+@inherits FleeComponentBase
+
+<div class="@($"relative {ClassName}")" id="@Id" style="@Style"
+     @oncontextmenu="OnContext" @oncontextmenu:preventDefault="true"
+     @onclick="@(() => _open = false)">
+    @Trigger
+    @if (_open)
+    {
+        <div class="absolute z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+             style="@($"left: {_x}px; top: {_y}px;")">
+            @ChildContent
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? Trigger { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    private bool _open;
+    private double _x, _y;
+
+    private void OnContext(MouseEventArgs e)
+    {
+        _x = e.OffsetX; _y = e.OffsetY; _open = true;
+    }
+}

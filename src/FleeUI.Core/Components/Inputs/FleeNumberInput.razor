@@ -1,0 +1,35 @@
+@inherits FleeInputBase<decimal?>
+
+<div class="flex flex-col gap-1.5 @ClassName" style="@Style">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label for="@Id"
+               class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+            @Label
+        </label>
+    }
+    <input id="@Id"
+           name="@Name"
+           type="number"
+           value="@Value"
+           placeholder="@Placeholder"
+           disabled="@Disabled"
+           readonly="@ReadOnly"
+           step="@Step"
+           min="@Min"
+           max="@Max"
+           class="@InputBaseClass"
+           @onchange="OnValueChanged" />
+</div>
+
+@code {
+    [Parameter] public string? Step { get; set; }
+    [Parameter] public string? Min { get; set; }
+    [Parameter] public string? Max { get; set; }
+
+    protected override decimal? ConvertValue(string? raw) =>
+        decimal.TryParse(raw, System.Globalization.NumberStyles.Any,
+            System.Globalization.CultureInfo.InvariantCulture, out var result)
+            ? result
+            : null;
+}

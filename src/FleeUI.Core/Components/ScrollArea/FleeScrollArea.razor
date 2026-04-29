@@ -1,0 +1,12 @@
+@inherits FleeComponentBase
+
+<div class="@($"relative overflow-auto {ClassName}")"
+     id="@Id"
+     style="@($"{(MaxHeight is not null ? $"max-height: {MaxHeight};" : string.Empty)} {Style}")">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public string? MaxHeight { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

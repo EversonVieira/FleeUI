@@ -1,0 +1,19 @@
+@page "/demo/tooltip"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Tooltip</h1>
+        <p class="text-sm text-muted-foreground">Hover/focus contextual hint.</p>
+    </header>
+
+    <div class="flex gap-3">
+        <FleeTooltip>
+            <Trigger><FleeButton Variant="ButtonVariant.Outline">Hover me</FleeButton></Trigger>
+            <Content>Tooltip text</Content>
+        </FleeTooltip>
+        <FleeTooltip>
+            <Trigger><FleeButton Variant="ButtonVariant.Outline">Save</FleeButton></Trigger>
+            <Content>Ctrl+S</Content>
+        </FleeTooltip>
+    </div>
+</div>

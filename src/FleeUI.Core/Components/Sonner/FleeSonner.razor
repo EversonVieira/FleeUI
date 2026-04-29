@@ -1,0 +1,28 @@
+@* Sonner-style stacked toaster. Shares FleeToastService with the main toaster. *@
+@inherits FleeComponentBase
+@implements IDisposable
+@inject FleeToastService Service
+
+<div class="fixed bottom-4 right-4 z-[100] flex flex-col-reverse gap-2"
+     id="@Id" style="@Style">
+    @foreach (var t in Service.Toasts)
+    {
+        <div class="pointer-events-auto flex w-80 items-center gap-3 rounded-lg border bg-background p-3 text-sm shadow-lg">
+            <div class="flex-1">
+                @if (!string.IsNullOrEmpty(t.Title))
+                {
+                    <div class="font-medium">@t.Title</div>
+                }
+                @if (!string.IsNullOrEmpty(t.Description))
+                {
+                    <div class="text-muted-foreground">@t.Description</div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    protected override void OnInitialized() => Service.OnChange += StateHasChanged;
+    public void Dispose() => Service.OnChange -= StateHasChanged;
+}

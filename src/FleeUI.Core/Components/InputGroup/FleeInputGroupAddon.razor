@@ -1,0 +1,10 @@
+@inherits FleeComponentBase
+
+<span class="@($"inline-flex items-center px-3 text-sm text-muted-foreground {ClassName}")"
+      id="@Id" style="@Style">
+    @ChildContent
+</span>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

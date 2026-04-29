@@ -1,0 +1,9 @@
+@inherits FleeComponentBase
+
+<div role="tablist"
+     class="@($"inline-flex h-9 items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground {ClassName}")"
+     id="@Id" style="@Style">
+    @ChildContent
+</div>
+
+@code { [Parameter] public RenderFragment? ChildContent { get; set; } }

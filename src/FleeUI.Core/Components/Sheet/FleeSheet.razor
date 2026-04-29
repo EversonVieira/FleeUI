@@ -1,0 +1,31 @@
+@* Slide-in side panel. *@
+@inherits FleeComponentBase
+
+@if (Open)
+{
+    <div class="fixed inset-0 z-50">
+        <div class="fixed inset-0 bg-black/80" @onclick="Close"></div>
+        <div role="dialog" aria-modal="true"
+             class="@($"fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out {SideClass} {ClassName}")"
+             id="@Id" style="@Style">
+            @ChildContent
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    [Parameter] public string Side { get; set; } = "right";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string SideClass => Side switch
+    {
+        "left" => "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
+        "top" => "inset-x-0 top-0 border-b",
+        "bottom" => "inset-x-0 bottom-0 border-t",
+        _ => "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm"
+    };
+
+    private async Task Close() { Open = false; await OpenChanged.InvokeAsync(false); }
+}

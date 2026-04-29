@@ -1,0 +1,13 @@
+@page "/demo/slider"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Slider</h1>
+        <p class="text-sm text-muted-foreground">Pick a numeric value within a range.</p>
+    </header>
+
+    <FleeLabel>Volume: @_value</FleeLabel>
+    <FleeSlider @bind-Value="_value" Min="0" Max="100" />
+</div>
+
+@code { private double _value = 40; }

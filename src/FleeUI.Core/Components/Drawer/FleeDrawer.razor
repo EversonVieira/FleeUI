@@ -1,0 +1,23 @@
+@* Bottom drawer dialog. *@
+@inherits FleeComponentBase
+
+@if (Open)
+{
+    <div class="fixed inset-0 z-50">
+        <div class="fixed inset-0 bg-black/80" @onclick="Close"></div>
+        <div role="dialog" aria-modal="true"
+             class="@($"fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border bg-background {ClassName}")"
+             id="@Id" style="@Style">
+            <div class="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted"></div>
+            <div class="p-4">@ChildContent</div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private async Task Close() { Open = false; await OpenChanged.InvokeAsync(false); }
+}

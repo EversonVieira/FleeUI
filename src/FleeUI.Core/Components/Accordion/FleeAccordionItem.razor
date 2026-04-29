@@ -1,0 +1,48 @@
+@inherits FleeComponentBase
+
+<div class="border-b @ClassName" style="@Style">
+    <h3 class="flex">
+        <button type="button"
+                aria-expanded="@_isOpen"
+                aria-controls="@_contentId"
+                class="flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline [&[aria-expanded=true]>svg]:rotate-180"
+                @onclick="Toggle">
+            @TriggerContent
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 class="transition-transform duration-200 shrink-0">
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+        </button>
+    </h3>
+
+    <div id="@_contentId"
+         role="region"
+         aria-labelledby="@Id"
+         class="@(_isOpen ? "grid grid-rows-[1fr]" : "grid grid-rows-[0fr]") overflow-hidden transition-all duration-200 ease-in-out">
+        <div class="overflow-hidden">
+            <div class="pb-4 pt-0 text-sm">
+                @ChildContent
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [CascadingParameter] public FleeAccordion? Parent { get; set; }
+
+    [Parameter] public RenderFragment? TriggerContent { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string _contentId = string.Empty;
+    private bool _isOpen => Parent?.IsOpen(Id) ?? false;
+
+    protected override void OnInitialized()
+    {
+        _contentId = $"{Id}-content";
+    }
+
+    private void Toggle() => Parent?.Toggle(Id);
+}

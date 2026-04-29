@@ -1,0 +1,17 @@
+@page "/demo/toggle"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Toggle</h1>
+        <p class="text-sm text-muted-foreground">Two-state pressed button.</p>
+    </header>
+
+    <div class="flex gap-2">
+        <FleeToggle @bind-Pressed="_bold">B</FleeToggle>
+        <FleeToggle>I</FleeToggle>
+        <FleeToggle>U</FleeToggle>
+    </div>
+    <p class="text-sm text-muted-foreground">Bold: @_bold</p>
+</div>
+
+@code { private bool _bold = true; }

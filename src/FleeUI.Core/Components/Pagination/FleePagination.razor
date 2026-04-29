@@ -1,0 +1,10 @@
+@inherits FleeComponentBase
+
+<nav role="navigation" aria-label="pagination" id="@Id"
+     class="@($"mx-auto flex w-full justify-center {ClassName}")" style="@Style">
+    <ul class="flex flex-row items-center gap-1">
+        @ChildContent
+    </ul>
+</nav>
+
+@code { [Parameter] public RenderFragment? ChildContent { get; set; } }

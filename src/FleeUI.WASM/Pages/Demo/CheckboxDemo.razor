@@ -1,0 +1,14 @@
+@page "/demo/checkbox"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Checkbox</h1>
+        <p class="text-sm text-muted-foreground">Single boolean input.</p>
+    </header>
+
+    <FleeCheckbox @bind-Value="_terms">Accept terms and conditions</FleeCheckbox>
+    <FleeCheckbox Disabled="true">Disabled option</FleeCheckbox>
+    <p class="text-sm text-muted-foreground">Accepted: @_terms</p>
+</div>
+
+@code { private bool _terms; }

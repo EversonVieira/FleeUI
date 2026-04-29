@@ -1,0 +1,15 @@
+@page "/demo/scroll-area"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Scroll Area</h1>
+        <p class="text-sm text-muted-foreground">Scrollable region with a fixed max height.</p>
+    </header>
+
+    <FleeScrollArea MaxHeight="200px" ClassName="rounded-md border p-3 max-w-sm">
+        @for (int i = 1; i <= 50; i++)
+        {
+            <div class="text-sm">Item @i</div>
+        }
+    </FleeScrollArea>
+</div>

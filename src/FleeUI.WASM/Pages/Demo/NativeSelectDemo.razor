@@ -1,0 +1,20 @@
+@page "/demo/native-select"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Native Select</h1>
+        <p class="text-sm text-muted-foreground">Standard browser <code>&lt;select&gt;</code> with FleeUI styling.</p>
+    </header>
+
+    <div class="max-w-xs">
+        <FleeNativeSelect @bind-Value="_country">
+            <option value="">Select country</option>
+            <option value="us">United States</option>
+            <option value="ca">Canada</option>
+            <option value="uk">United Kingdom</option>
+        </FleeNativeSelect>
+    </div>
+    <p class="text-sm text-muted-foreground">Selected: @_country</p>
+</div>
+
+@code { private string? _country; }

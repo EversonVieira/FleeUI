@@ -1,0 +1,15 @@
+@page "/demo/calendar"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Calendar</h1>
+        <p class="text-sm text-muted-foreground">Month grid date picker.</p>
+    </header>
+
+    <div class="rounded-md border w-fit">
+        <FleeCalendar @bind-SelectedDate="_date" />
+    </div>
+    <p class="text-sm text-muted-foreground">Selected: @(_date?.ToString("yyyy-MM-dd") ?? "—")</p>
+</div>
+
+@code { private DateTime? _date = DateTime.Today; }

@@ -1,0 +1,96 @@
+﻿@* NavMenu.razor — sidebar navigation content for FleeLayout *@
+
+<FleeNavGroup>
+    <FleeNavLink Href="" Match="NavLinkMatch.All">
+        <Icon>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+        </Icon>
+        <ChildContent>Home</ChildContent>
+    </FleeNavLink>
+</FleeNavGroup>
+
+<FleeNavGroup Label="Components">
+    @foreach (var link in _componentLinks)
+    {
+        <FleeNavLink Href="@link.Href">
+            <Icon>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </Icon>
+            <ChildContent>@link.Label</ChildContent>
+        </FleeNavLink>
+    }
+</FleeNavGroup>
+
+@code {
+    private record NavItem(string Href, string Label);
+
+    private readonly NavItem[] _componentLinks = new[]
+    {
+        new NavItem("demo/accordion", "Accordion"),
+        new NavItem("demo/alert", "Alert"),
+        new NavItem("demo/alert-dialog", "Alert Dialog"),
+        new NavItem("demo/aspect-ratio", "Aspect Ratio"),
+        new NavItem("demo/avatar", "Avatar"),
+        new NavItem("demo/badge", "Badge"),
+        new NavItem("demo/breadcrumb", "Breadcrumb"),
+        new NavItem("demo/button", "Button"),
+        new NavItem("demo/button-group", "Button Group"),
+        new NavItem("demo/calendar", "Calendar"),
+        new NavItem("demo/card", "Card"),
+        new NavItem("demo/carousel", "Carousel"),
+        new NavItem("demo/chart", "Chart"),
+        new NavItem("demo/checkbox", "Checkbox"),
+        new NavItem("demo/collapsible", "Collapsible"),
+        new NavItem("demo/combobox", "Combobox"),
+        new NavItem("demo/command", "Command"),
+        new NavItem("demo/context-menu", "Context Menu"),
+        new NavItem("demo/data-table", "Data Table"),
+        new NavItem("demo/date-picker", "Date Picker"),
+        new NavItem("demo/dialog", "Dialog"),
+        new NavItem("demo/direction", "Direction"),
+        new NavItem("demo/drawer", "Drawer"),
+        new NavItem("demo/dropdown-menu", "Dropdown Menu"),
+        new NavItem("demo/empty", "Empty"),
+        new NavItem("demo/field", "Field"),
+        new NavItem("demo/hover-card", "Hover Card"),
+        new NavItem("demo/inputs", "Input"),
+        new NavItem("demo/input-group", "Input Group"),
+        new NavItem("demo/input-otp", "Input OTP"),
+        new NavItem("demo/item", "Item"),
+        new NavItem("demo/kbd", "Kbd"),
+        new NavItem("demo/label", "Label"),
+        new NavItem("demo/menubar", "Menubar"),
+        new NavItem("demo/native-select", "Native Select"),
+        new NavItem("demo/navigation-menu", "Navigation Menu"),
+        new NavItem("demo/pagination", "Pagination"),
+        new NavItem("demo/popover", "Popover"),
+        new NavItem("demo/progress", "Progress"),
+        new NavItem("demo/radio-group", "Radio Group"),
+        new NavItem("demo/resizable", "Resizable"),
+        new NavItem("demo/scroll-area", "Scroll Area"),
+        new NavItem("demo/select", "Select"),
+        new NavItem("demo/separator", "Separator"),
+        new NavItem("demo/sheet", "Sheet"),
+        new NavItem("demo/sidebar", "Sidebar"),
+        new NavItem("demo/skeleton", "Skeleton"),
+        new NavItem("demo/slider", "Slider"),
+        new NavItem("demo/sonner", "Sonner"),
+        new NavItem("demo/spinner", "Spinner"),
+        new NavItem("demo/switch", "Switch"),
+        new NavItem("demo/table", "Table"),
+        new NavItem("demo/tabs", "Tabs"),
+        new NavItem("demo/textarea", "Textarea"),
+        new NavItem("demo/toast", "Toast"),
+        new NavItem("demo/toggle", "Toggle"),
+        new NavItem("demo/toggle-group", "Toggle Group"),
+        new NavItem("demo/tooltip", "Tooltip"),
+        new NavItem("demo/typography", "Typography"),
+    };
+}

@@ -1,0 +1,25 @@
+@using Microsoft.AspNetCore.Components.Routing
+@inherits FleeComponentBase
+
+<NavLink href="@Href"
+         Match="@Match"
+         class="@ComputedClass"
+         ActiveClass="bg-primary/10 text-primary font-medium"
+         style="@Style">
+    @if (Icon is not null)
+    {
+        <span class="shrink-0">@Icon</span>
+    }
+    <span>@ChildContent</span>
+</NavLink>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = string.Empty;
+    [Parameter] public NavLinkMatch Match { get; set; } = NavLinkMatch.Prefix;
+    [Parameter] public RenderFragment? Icon { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string ComputedClass =>
+        $"flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors " +
+        $"hover:bg-muted text-foreground/70 hover:text-foreground {ClassName}".Trim();
+}

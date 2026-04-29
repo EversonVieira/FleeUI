@@ -1,0 +1,110 @@
+@inherits FleeComponentBase
+
+<div id="@Id" class="flex h-screen w-full overflow-hidden bg-background text-foreground @ClassName" style="@Style">
+
+    <!-- Sidebar -->
+    <aside class="@SidebarClass flex flex-col border-r bg-sidebar transition-all duration-300 ease-in-out shrink-0">
+
+        <!-- Sidebar brand / header -->
+        <div class="flex h-14 items-center justify-between border-b px-4 shrink-0">
+            @if (BrandContent is not null)
+            {
+                @BrandContent
+            }
+            else
+            {
+                <span class="font-semibold text-sm tracking-tight">FleeUI</span>
+            }
+            <button class="inline-flex items-center justify-center rounded-md p-1.5 hover:bg-muted transition-colors lg:hidden"
+                    title="Close sidebar"
+                    @onclick="ToggleSidebar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar nav -->
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            @if (SidebarContent is not null)
+            {
+                @SidebarContent
+            }
+        </nav>
+
+        <!-- Sidebar footer -->
+        @if (SidebarFooter is not null)
+        {
+            <div class="border-t p-3 shrink-0">
+                @SidebarFooter
+            </div>
+        }
+    </aside>
+
+    <!-- Mobile overlay -->
+    @if (_sidebarOpen)
+    {
+        <div class="fixed inset-0 z-20 bg-black/40 lg:hidden" @onclick="ToggleSidebar"></div>
+    }
+
+    <!-- Main column -->
+    <div class="flex flex-1 flex-col overflow-hidden">
+
+        <!-- Top bar -->
+        <header class="flex h-14 items-center gap-3 border-b px-4 shrink-0 bg-background">
+            <!-- Mobile menu toggle -->
+            <button class="inline-flex items-center justify-center rounded-md p-1.5 hover:bg-muted transition-colors lg:hidden"
+                    title="Open sidebar"
+                    @onclick="ToggleSidebar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+
+            <div class="flex flex-1 items-center justify-between">
+                @if (TopBarContent is not null)
+                {
+                    @TopBarContent
+                }
+            </div>
+        </header>
+
+        <!-- Page content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="mx-auto w-full">
+                @ChildContent
+            </div>
+        </main>
+    </div>
+</div>
+
+@code {
+    /// <summary>Brand/logo slot rendered at the top of the sidebar.</summary>
+    [Parameter] public RenderFragment? BrandContent { get; set; }
+
+    /// <summary>Navigation content rendered inside the sidebar.</summary>
+    [Parameter] public RenderFragment? SidebarContent { get; set; }
+
+    /// <summary>Optional footer rendered at the bottom of the sidebar.</summary>
+    [Parameter] public RenderFragment? SidebarFooter { get; set; }
+
+    /// <summary>Content rendered in the top bar (right of the hamburger button).</summary>
+    [Parameter] public RenderFragment? TopBarContent { get; set; }
+
+    /// <summary>Main page content — pass @Body here from a LayoutComponentBase.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Initial sidebar width on desktop. Defaults to 256px.</summary>
+    [Parameter] public string SidebarWidth { get; set; } = "16rem";
+
+    private bool _sidebarOpen = false;
+
+    private string SidebarClass =>
+        _sidebarOpen
+            ? "fixed inset-y-0 left-0 z-30 w-64 lg:relative lg:z-auto lg:flex"
+            : "hidden lg:flex lg:flex-col";
+
+    private void ToggleSidebar() => _sidebarOpen = !_sidebarOpen;
+}

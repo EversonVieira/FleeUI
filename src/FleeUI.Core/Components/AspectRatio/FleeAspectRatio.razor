@@ -1,0 +1,11 @@
+@inherits FleeComponentBase
+
+<div class="@($"relative w-full overflow-hidden {ClassName}")"
+     style="@($"aspect-ratio: {Ratio}; {Style}")" id="@Id">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public string Ratio { get; set; } = "16/9";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

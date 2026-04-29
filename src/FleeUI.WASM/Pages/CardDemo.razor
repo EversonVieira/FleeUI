@@ -1,0 +1,85 @@
+@page "/demo/card"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-10">
+
+    <div>
+        <h1 class="text-2xl font-bold tracking-tight mb-1">Card</h1>
+        <p class="text-sm text-muted-foreground">A flexible container with composable slots: Title, Description, Content and Footer.</p>
+    </div>
+
+    <!-- Simple card -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Simple</h2>
+        <FleeCard>
+            <Title>Card Title</Title>
+            <Description>Short description underneath the title.</Description>
+            <Content>
+                <p class="text-sm">This is the main body of the card. Add any content here.</p>
+            </Content>
+        </FleeCard>
+    </section>
+
+    <!-- Card with footer -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">With Footer</h2>
+        <FleeCard>
+            <Title>Create an account</Title>
+            <Description>Enter your details below to get started.</Description>
+            <Content>
+                <div class="space-y-3">
+                    <FleeTextInput Label="Name" Placeholder="John Doe" />
+                    <FleeTextInput Label="Email" Placeholder="john@example.com" />
+                </div>
+            </Content>
+            <Footer>
+                <div class="flex gap-2">
+                    <button class="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-medium px-4 py-2 shadow hover:bg-primary/90 transition-colors">
+                        Sign Up
+                    </button>
+                    <button class="inline-flex items-center justify-center rounded-md border text-sm font-medium px-4 py-2 hover:bg-muted transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            </Footer>
+        </FleeCard>
+    </section>
+
+    <!-- Notification card -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Notification style</h2>
+        <FleeCard>
+            <Title>
+                <div class="flex items-center gap-2">
+                    Push Notifications
+                    <FleeBadge Variant="BadgeVariant.Secondary">New</FleeBadge>
+                </div>
+            </Title>
+            <Description>Manage how you receive notifications.</Description>
+            <Content>
+                <ul class="text-sm space-y-2 text-muted-foreground">
+                    <li>✉️ Email — Enabled</li>
+                    <li>📱 Mobile push — Disabled</li>
+                    <li>🔔 In-app — Enabled</li>
+                </ul>
+            </Content>
+            <Footer>
+                <button class="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-medium px-4 py-2 shadow hover:bg-primary/90 transition-colors">
+                    Save preferences
+                </button>
+            </Footer>
+        </FleeCard>
+    </section>
+
+    <!-- Content-only card -->
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Content only</h2>
+        <FleeCard>
+            <Content>
+                <p class="text-sm text-muted-foreground">
+                    A card without a header or footer — just raw content inside the rounded border.
+                </p>
+            </Content>
+        </FleeCard>
+    </section>
+
+</div>

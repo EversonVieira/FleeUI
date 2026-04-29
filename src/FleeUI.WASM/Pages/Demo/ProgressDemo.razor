@@ -1,0 +1,14 @@
+@page "/demo/progress"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Progress</h1>
+        <p class="text-sm text-muted-foreground">Determinate progress indicator.</p>
+    </header>
+
+    <FleeProgress Value="@_value" />
+    <FleeButton Size="ButtonSize.Sm" OnClick="@(_ => _value = (_value + 10) % 110)">Advance</FleeButton>
+    <p class="text-sm text-muted-foreground">@_value%</p>
+</div>
+
+@code { private int _value = 30; }

@@ -1,0 +1,19 @@
+@page "/demo/command"
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Command</h1>
+        <p class="text-sm text-muted-foreground">Command palette pattern.</p>
+    </header>
+
+    <div class="rounded-md border max-w-md">
+        <FleeCommand @bind-Query="_query">
+            <FleeCommandItem>📅 Calendar</FleeCommandItem>
+            <FleeCommandItem>🙂 Search Emoji</FleeCommandItem>
+            <FleeCommandItem>⚙️ Settings</FleeCommandItem>
+            <FleeCommandItem>👤 Profile</FleeCommandItem>
+        </FleeCommand>
+    </div>
+</div>
+
+@code { private string _query = string.Empty; }

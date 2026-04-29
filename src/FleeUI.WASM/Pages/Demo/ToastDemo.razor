@@ -1,0 +1,17 @@
+@page "/demo/toast"
+@inject FleeToastService Toasts
+
+<div class="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <header>
+        <h1 class="text-3xl font-bold tracking-tight">Toast</h1>
+        <p class="text-sm text-muted-foreground">Top-right transient notifications. <code>FleeToaster</code> is mounted in the layout.</p>
+    </header>
+
+    <div class="flex flex-wrap gap-2">
+        <FleeButton OnClick="@(_ => Toasts.Show("Saved", "Your changes have been saved."))">Show toast</FleeButton>
+        <FleeButton Variant="ButtonVariant.Destructive"
+                    OnClick="@(_ => Toasts.Show("Error", "Something went wrong.", AlertVariant.Destructive))">
+            Show error
+        </FleeButton>
+    </div>
+</div>

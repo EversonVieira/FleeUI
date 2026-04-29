@@ -1,0 +1,21 @@
+@* Click-toggled popover. Use Trigger and Content slots. *@
+@inherits FleeComponentBase
+
+<div class="@($"relative inline-block {ClassName}")" id="@Id" style="@Style">
+    <div @onclick="Toggle">@Trigger</div>
+    @if (Open)
+    {
+        <div class="absolute z-50 mt-2 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none">
+            @Content
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    [Parameter] public RenderFragment? Trigger { get; set; }
+    [Parameter] public RenderFragment? Content { get; set; }
+
+    private async Task Toggle() { Open = !Open; await OpenChanged.InvokeAsync(Open); }
+}

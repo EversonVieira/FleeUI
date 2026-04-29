@@ -1,0 +1,13 @@
+@* Static resizable layout placeholder. Full drag-resize requires JS interop. *@
+@inherits FleeComponentBase
+
+<div id="@Id"
+     class="@($"flex h-full w-full {(Direction == Orientation.Vertical ? "flex-col" : "flex-row")} {ClassName}")"
+     style="@Style">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public Orientation Direction { get; set; } = Orientation.Horizontal;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

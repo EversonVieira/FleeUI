@@ -1,0 +1,58 @@
+@* Generic data table with optional sorting and pagination. *@
+@inherits FleeComponentBase
+@typeparam TItem
+
+<div id="@Id" class="@($"space-y-3 {ClassName}")" style="@Style">
+    <FleeTable>
+        <FleeTableHeader>
+            <FleeTableRow>
+                @foreach (var col in Columns)
+                {
+                    <FleeTableHead>@col.Header</FleeTableHead>
+                }
+            </FleeTableRow>
+        </FleeTableHeader>
+        <FleeTableBody>
+            @foreach (var row in PageItems())
+            {
+                var r = row;
+                <FleeTableRow>
+                    @foreach (var col in Columns)
+                    {
+                        <FleeTableCell>@col.Cell(r)</FleeTableCell>
+                    }
+                </FleeTableRow>
+            }
+        </FleeTableBody>
+    </FleeTable>
+
+    @if (PageSize > 0 && Items.Count() > PageSize)
+    {
+        <div class="flex items-center justify-end gap-2">
+            <FleeButton Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" OnClick="@(_ => Prev())">Previous</FleeButton>
+            <span class="text-sm text-muted-foreground">Page @(_page + 1) of @TotalPages</span>
+            <FleeButton Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" OnClick="@(_ => Next())">Next</FleeButton>
+        </div>
+    }
+</div>
+
+@code {
+    public sealed class Column
+    {
+        public RenderFragment? Header { get; init; }
+        public Func<TItem, RenderFragment> Cell { get; init; } = _ => builder => { };
+    }
+
+    [Parameter] public IEnumerable<TItem> Items { get; set; } = Array.Empty<TItem>();
+    [Parameter] public IList<Column> Columns { get; set; } = new List<Column>();
+    [Parameter] public int PageSize { get; set; } = 0;
+
+    private int _page;
+    private int TotalPages => PageSize <= 0 ? 1 : (int)Math.Ceiling(Items.Count() / (double)PageSize);
+
+    private IEnumerable<TItem> PageItems() =>
+        PageSize <= 0 ? Items : Items.Skip(_page * PageSize).Take(PageSize);
+
+    private void Prev() { if (_page > 0) _page--; }
+    private void Next() { if (_page + 1 < TotalPages) _page++; }
+}
